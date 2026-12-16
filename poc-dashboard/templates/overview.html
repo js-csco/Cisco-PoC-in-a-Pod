@@ -15,8 +15,6 @@
     border-color:#0066ff;
     box-shadow:0 2px 8px rgba(0,102,255,0.1);
   }
-  .step-card.roadmap { border-style:dashed; cursor:default; }
-  .step-card.roadmap:hover { border-color:#e2e4e8; box-shadow:none; }
   .trust-badge {
     display:inline-block; font-size:0.62em; font-weight:700; letter-spacing:0.4px;
     border-radius:4px; padding:1px 6px; margin-left:6px; vertical-align:middle; white-space:nowrap;
@@ -209,6 +207,10 @@
                     <span style="color:#333; font-weight:500;">AI Agent</span>
                   </div>
                   <div style="background:#fff; border:1px solid #c8d8ff; border-radius:6px; padding:6px 9px; text-align:center; font-size:0.72em; flex-shrink:0;">
+                    <span class="fa-solid fa-code" style="color:#6c3fff; display:block; margin-bottom:2px;"></span>
+                    <span style="color:#333; font-weight:500;">Thin Agent</span>
+                  </div>
+                  <div style="background:#fff; border:1px solid #c8d8ff; border-radius:6px; padding:6px 9px; text-align:center; font-size:0.72em; flex-shrink:0;">
                     <span class="fa-solid fa-book-open" style="color:#16a34a; display:block; margin-bottom:2px;"></span>
                     <span style="color:#333; font-weight:500;">Playbook</span>
                   </div>
@@ -317,22 +319,22 @@
           <td class="layer">Runtime inspection — tools</td>
           <td class="products">
             <span class="product">Cisco DefenseClaw <span class="trust-badge in-pod">IN THE POD</span></span>
-            <span class="product">MCP gateway with human approval <span class="trust-badge roadmap">ROADMAP</span></span>
+            <span class="product">Thin agent tool gateway <span class="trust-badge in-pod">IN THE POD</span></span>
           </td>
-          <td>Every skill and tool call is scanned and inspected before it runs. High-risk tools (payments, key creation, external email) pause for human approval.</td>
+          <td>Every skill and tool call is checked before it runs: is this agent allowed to call the tool, and is the tool definition unchanged? High-risk tools (payments, key creation, external email) pause for human approval.</td>
         </tr>
         <tr>
           <td class="layer">Runtime inspection — prompts</td>
           <td class="products">
             <span class="product">DefenseClaw guardrail proxy <span class="trust-badge in-pod">IN THE POD</span></span>
-            <span class="product">Cisco AI Defense <span class="trust-badge roadmap">ROADMAP</span></span>
+            <span class="product">Cisco AI Defense <span class="trust-badge in-pod">IN THE POD</span></span>
           </td>
           <td>Prompts and completions are checked for prompt injection, secrets leakage, and unsafe content. A failed check blocks the request before it reaches the model.</td>
         </tr>
         <tr>
           <td class="layer">Deception</td>
           <td class="products">
-            <span class="product">Canary tokens <span class="trust-badge roadmap">ROADMAP</span></span>
+            <span class="product">Canary credential <span class="trust-badge in-pod">IN THE POD</span></span>
           </td>
           <td>A fake API key sits in a "helpful" knowledge tool. If a model or poisoned tool tries to use or exfiltrate it, an alert fires, even when the LLM guardrails miss the attack.</td>
         </tr>
@@ -359,15 +361,15 @@
         secure a real, framework-based agent.
       </p>
     </div>
-    <div style="background:#fff; border:1px dashed #c9c9d6; border-radius:8px; padding:14px 16px;">
+    <div style="background:#fff; border:1px solid #e2e4e8; border-radius:8px; padding:14px 16px;">
       <div style="font-weight:700; color:#333; font-size:0.85em; margin-bottom:6px;">
         <span class="fa-solid fa-code" style="color:#6c3fff; margin-right:6px;"></span>Thin AI Trust agent
-        <span class="trust-badge roadmap">ROADMAP</span>
+        <span class="trust-badge in-pod">IN THE POD</span>
       </div>
       <p style="color:#555; font-size:0.85em; line-height:1.6; margin:0;">
-        A minimal agent of about 50 lines that makes every control visible as its own step: identity, then
-        inspection, then routing to a local or cloud model, then tool authorization and human approval. Each
-        step is logged with one correlation ID.
+        A minimal agent that makes every control visible as its own step: identity, then inspection, then
+        routing to a local or cloud model, then tool authorization and human approval. Each step is logged
+        with one correlation ID.
       </p>
     </div>
   </div>
@@ -492,17 +494,16 @@
       <div style="position:absolute; left:-48px; top:50%; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; background:#e8e8e8; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
         <span style="font-size:0.75em; font-weight:700; color:#555;">6</span>
       </div>
-      <div class="step-card roadmap">
-        <div style="font-weight:700; color:#888; font-size:0.85em; margin-bottom:8px;">
+      <a href="{{ url_for('ai_trust') }}" class="step-card">
+        <div style="font-weight:700; color:#0066ff; font-size:0.85em; margin-bottom:8px;">
           <span class="fa-solid fa-code" style="margin-right:6px;"></span>Thin AI Trust Agent
-          <span class="trust-badge roadmap">ROADMAP</span>
         </div>
-        <ul style="color:#777; font-size:0.83em; line-height:1.6; margin:0; padding-left:16px;">
+        <ul style="color:#555; font-size:0.83em; line-height:1.6; margin:0; padding-left:16px;">
           <li>Run a minimal agent where identity, inspection, model routing, and tool approval are separate, visible steps</li>
           <li>Route simple tasks to a local model and multi-step tasks to a cloud model, with both paths inspected</li>
-          <li>Follow one request end to end in Splunk with a single correlation ID</li>
+          <li>Follow one request end to end with a single correlation ID</li>
         </ul>
-      </div>
+      </a>
     </div>
 
   </div>
