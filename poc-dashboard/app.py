@@ -993,6 +993,97 @@ def ai_agents():
     events = get_audit_events() if status["openclaw"]["state"] == "running" else []
     return render_template('ai-agents.html', status=status, events=events)
 
+
+@app.route('/ai-trust', methods=['GET', 'POST'])
+def ai_trust():
+    from scripts import ai_trust as at
+
+    if request.method == 'POST':
+        action = request.form.get('action')
+
+        if action == 'save_settings':
+            values = {}
+            for key in at.CONFIG_KEYS:
+                val = request.form.get(key, '').strip()
+                if key in at.SENSITIVE_KEYS and val.startswith('•'):
+                    continue
+                values[key] = val
+            try:
+                saved = at.save_settings(values)
+                flash("Saved: " + ", ".join(saved) + ". Redeploy the agent to apply."
+                      if saved else "No settings entered.")
+            except Exception as e:
+                flash(f"Failed to save settings: {e}")
+
+        elif action == 'deploy':
+            try:
+                at.deploy()
+                flash("Thin AI Trust agent deployed — it is ready in about 30 seconds.")
+            except Exception as e:
+                flash(f"Deployment failed: {e}")
+
+        elif action == 'isolate':
+            try:
+                at.isolate()
+                flash("Agent isolated — only the dashboard can call it, and it can only reach "
+                      "DNS, HTTPS and the local model port.")
+            except Exception as e:
+                flash(f"Isolation failed: {e}")
+
+        elif action == 'unisolate':
+            try:
+                at.unisolate()
+                flash("Agent isolation removed.")
+            except Exception as e:
+                flash(f"Failed to remove isolation: {e}")
+
+        return redirect(url_for('ai_trust'))
+
+    return render_template('ai-trust.html', status=at.get_status())
+
+
+def _ai_trust_proxy(method, path, payload=None):
+    from flask import jsonify
+    from scripts import ai_trust as at
+    try:
+        return jsonify(at.agent_request(method, path, payload))
+    except Exception as e:
+        return jsonify({'error': str(e)}), 502
+
+
+@app.route('/api/ai-trust/run', methods=['POST'])
+def ai_trust_run():
+    body = request.get_json(silent=True) or {}
+    return _ai_trust_proxy('POST', '/run', {'task': body.get('task', ''),
+                                            'user': body.get('user', '')})
+
+
+@app.route('/api/ai-trust/runs')
+def ai_trust_runs():
+    return _ai_trust_proxy('GET', '/runs')
+
+
+@app.route('/api/ai-trust/status')
+def ai_trust_status():
+    return _ai_trust_proxy('GET', '/status')
+
+
+@app.route('/api/ai-trust/approvals/<approval_id>', methods=['POST'])
+def ai_trust_decide(approval_id):
+    body = request.get_json(silent=True) or {}
+    if not approval_id.isalnum():
+        return {'error': 'invalid approval id'}, 400
+    return _ai_trust_proxy('POST', f'/approvals/{approval_id}',
+                           {'decision': body.get('decision', 'deny'),
+                            'approver': body.get('approver', '')})
+
+
+@app.route('/api/ai-trust/tools/<action>', methods=['POST'])
+def ai_trust_tools(action):
+    if action not in ('tamper', 'reset'):
+        return {'error': 'unknown action'}, 400
+    return _ai_trust_proxy('POST', f'/admin/{action}')
+
 @app.route('/help')
 def help_page():
     return render_template('help.html')
