@@ -15,13 +15,31 @@
     border-color:#0066ff;
     box-shadow:0 2px 8px rgba(0,102,255,0.1);
   }
+  .step-card.roadmap { border-style:dashed; cursor:default; }
+  .step-card.roadmap:hover { border-color:#e2e4e8; box-shadow:none; }
+  .trust-badge {
+    display:inline-block; font-size:0.62em; font-weight:700; letter-spacing:0.4px;
+    border-radius:4px; padding:1px 6px; margin-left:6px; vertical-align:middle; white-space:nowrap;
+  }
+  .trust-badge.in-pod { color:#2e7d32; background:#e8f5e9; border:1px solid #a5d6a7; }
+  .trust-badge.roadmap { color:#8a6d00; background:#fff8e1; border:1px solid #ffe082; }
+  .trust-map { width:100%; border-collapse:collapse; font-size:0.83em; }
+  .trust-map th {
+    text-align:left; font-size:0.78em; font-weight:700; color:#555; letter-spacing:0.5px;
+    padding:8px 12px; border-bottom:2px solid #e0e0e0;
+  }
+  .trust-map td { padding:10px 12px; border-bottom:1px solid #eee; vertical-align:top; color:#555; line-height:1.55; }
+  .trust-map td.layer { font-weight:600; color:#333; white-space:nowrap; }
+  .trust-map td.products { min-width:330px; }
+  .trust-map .product { display:block; color:#333; margin-bottom:3px; }
 </style>
 
 <div style="margin-bottom:2.5rem;">
   <h1 style="color:#111; margin-bottom:0.4rem;">Overview</h1>
   <p style="color:#666; margin-top:0; margin-bottom:0; font-size:0.95em; line-height:1.6;">
     A self-contained Kubernetes demo environment showcasing Cisco's
-    <strong>Zero Trust Access</strong> portfolio — fully integrated and ready to run.
+    <strong>Zero Trust Access</strong> portfolio — fully integrated and ready to run — and extending it to
+    <strong>AI Trust</strong> for agents, models, and live AI interactions.
   </p>
 </div>
 
@@ -218,6 +236,143 @@
   </div>
 </section>
 
+<!-- AI TRUST -->
+<section style="padding-bottom:2rem; border-bottom:1px solid #e0e0e0; margin-bottom:2.5rem;">
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+    <div style="width:6px; height:20px; background-color:#6c3fff; border-radius:2px;"></div>
+    <h3 style="color:#111; margin:0; font-size:1.1rem; letter-spacing:0.3px;">WHAT IS AI TRUST?</h3>
+  </div>
+  <p style="color:#555; font-size:0.9em; line-height:1.7; margin:0 0 0.75rem 0;">
+    Zero Trust Access answers <em>who may reach which application</em>. AI agents add new actors that
+    reason, call tools, and move data on their own. <strong>AI Trust</strong> — based on Gartner's
+    <strong>AI Trust, Risk and Security Management (AI TRiSM)</strong> framework — is the set of technical
+    controls that keeps AI systems trustworthy, secure, and compliant through
+    <strong>continuous monitoring, validation, and enforcement</strong>.
+  </p>
+  <p style="color:#555; font-size:0.9em; line-height:1.7; margin:0 0 1rem 0;">
+    Policies and training only state intent. AI Trust is the control plane that <em>proves</em> models,
+    agents, and sessions behaved as intended while they ran. It adds four AI-specific layers
+    on top of the identity, network, and runtime security already in the pod:
+  </p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:2rem;">
+    <div style="background:#f3efff; border-radius:8px; padding:14px 16px;">
+      <div style="font-weight:700; color:#6c3fff; font-size:0.78em; letter-spacing:0.5px; margin-bottom:6px;">1 · AI CATALOG</div>
+      <p style="color:#555; font-size:0.85em; line-height:1.6; margin:0;">Inventory every model, agent, and AI app, each with a named identity and a human sponsor. You cannot trust what you cannot list.</p>
+    </div>
+    <div style="background:#f3efff; border-radius:8px; padding:14px 16px;">
+      <div style="font-weight:700; color:#6c3fff; font-size:0.78em; letter-spacing:0.5px; margin-bottom:6px;">2 · AI DATA MAPPING</div>
+      <p style="color:#555; font-size:0.85em; line-height:1.6; margin:0;">Trace which data, tools, and destinations each agent can reach — "what can the agent see, and where can it send it?"</p>
+    </div>
+    <div style="background:#f3efff; border-radius:8px; padding:14px 16px;">
+      <div style="font-weight:700; color:#6c3fff; font-size:0.78em; letter-spacing:0.5px; margin-bottom:6px;">3 · CONTINUOUS ASSURANCE</div>
+      <p style="color:#555; font-size:0.85em; line-height:1.6; margin:0;">Evaluate performance, safety, leakage, and drift before and after deployment, with an audit trail that cannot be edited after the fact.</p>
+    </div>
+    <div style="background:#f3efff; border-radius:8px; padding:14px 16px;">
+      <div style="font-weight:700; color:#6c3fff; font-size:0.78em; letter-spacing:0.5px; margin-bottom:6px;">4 · RUNTIME INSPECTION</div>
+      <p style="color:#555; font-size:0.85em; line-height:1.6; margin:0;">Inspect prompts, completions, and tool calls as they happen — and block, auto-remediate, or escalate to a human for approval.</p>
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+    <div style="width:6px; height:20px; background-color:#6c3fff; border-radius:2px;"></div>
+    <h3 style="color:#111; margin:0; font-size:1.1rem; letter-spacing:0.3px;">HOW AI TRUST MAPS TO POC IN A POD</h3>
+  </div>
+  <p style="color:#555; font-size:0.9em; line-height:1.7; margin:0 0 1rem 0;">
+    No single product covers AI Trust. The pod builds it from Cisco, Splunk, and Isovalent so that every layer
+    has an owner.
+    <span class="trust-badge in-pod" style="margin-left:0;">IN THE POD</span> runs today;
+    <span class="trust-badge roadmap" style="margin-left:0;">ROADMAP</span> is planned for a later release.
+  </p>
+  <div style="background:#fff; border:1px solid #e2e4e8; border-radius:10px; overflow-x:auto; margin-bottom:1.5rem;">
+    <table class="trust-map">
+      <thead>
+        <tr><th>LAYER</th><th>PRODUCTS</th><th>WHAT THE DEMO SHOWS</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="layer">Catalog &amp; identity</td>
+          <td class="products">
+            <span class="product">Duo Agentic Identity <span class="trust-badge in-pod">IN THE POD</span></span>
+            <span class="product">Non-human identity discovery <span class="trust-badge roadmap">ROADMAP</span></span>
+          </td>
+          <td>The agent has its own named identity tied to a human sponsor. Credentials never sit in the agent's prompt or on disk.</td>
+        </tr>
+        <tr>
+          <td class="layer">Data &amp; egress</td>
+          <td class="products">
+            <span class="product">Cisco Secure Access <span class="trust-badge in-pod">IN THE POD</span></span>
+            <span class="product">MCP Semantic Inspection &amp; Agent Gateway <span class="trust-badge roadmap">ROADMAP</span></span>
+          </td>
+          <td>Users and agents reach the internet only through Secure Access. Sanctioned AI is allowed, other generative AI is blocked, and DLP watches for data leaving.</td>
+        </tr>
+        <tr>
+          <td class="layer">Infrastructure / east-west</td>
+          <td class="products">
+            <span class="product">Cilium <span class="trust-badge in-pod">IN THE POD</span></span>
+            <span class="product">Tetragon <span class="trust-badge in-pod">IN THE POD</span></span>
+          </td>
+          <td>The agent pod can only reach the destinations it needs. Tetragon traces process, file, and socket activity at the kernel, so the agent cannot "just curl" around its controls.</td>
+        </tr>
+        <tr>
+          <td class="layer">Runtime inspection — tools</td>
+          <td class="products">
+            <span class="product">Cisco DefenseClaw <span class="trust-badge in-pod">IN THE POD</span></span>
+            <span class="product">MCP gateway with human approval <span class="trust-badge roadmap">ROADMAP</span></span>
+          </td>
+          <td>Every skill and tool call is scanned and inspected before it runs. High-risk tools (payments, key creation, external email) pause for human approval.</td>
+        </tr>
+        <tr>
+          <td class="layer">Runtime inspection — prompts</td>
+          <td class="products">
+            <span class="product">DefenseClaw guardrail proxy <span class="trust-badge in-pod">IN THE POD</span></span>
+            <span class="product">Cisco AI Defense <span class="trust-badge roadmap">ROADMAP</span></span>
+          </td>
+          <td>Prompts and completions are checked for prompt injection, secrets leakage, and unsafe content. A failed check blocks the request before it reaches the model.</td>
+        </tr>
+        <tr>
+          <td class="layer">Deception</td>
+          <td class="products">
+            <span class="product">Canary tokens <span class="trust-badge roadmap">ROADMAP</span></span>
+          </td>
+          <td>A fake API key sits in a "helpful" knowledge tool. If a model or poisoned tool tries to use or exfiltrate it, an alert fires, even when the LLM guardrails miss the attack.</td>
+        </tr>
+        <tr>
+          <td class="layer">Continuous assurance</td>
+          <td class="products">
+            <span class="product">Splunk Agent Observability <span class="trust-badge in-pod">IN THE POD</span></span>
+            <span class="product">Tamper-proof Splunk audit index <span class="trust-badge roadmap">ROADMAP</span></span>
+          </td>
+          <td>Agent traces, token usage, and cost stream to Splunk. Identity, inspection, network, and runtime decisions come together in one timeline per request.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
+    <div style="background:#fff; border:1px solid #e2e4e8; border-radius:8px; padding:14px 16px;">
+      <div style="font-weight:700; color:#333; font-size:0.85em; margin-bottom:6px;">
+        <span class="fa-solid fa-robot" style="color:#6c3fff; margin-right:6px;"></span>OpenClaw + DefenseClaw
+        <span class="trust-badge in-pod">IN THE POD</span>
+      </div>
+      <p style="color:#555; font-size:0.85em; line-height:1.6; margin:0;">
+        A full-featured agent protected by Cisco's DefenseClaw security gateway. It shows how AI Trust controls
+        secure a real, framework-based agent.
+      </p>
+    </div>
+    <div style="background:#fff; border:1px dashed #c9c9d6; border-radius:8px; padding:14px 16px;">
+      <div style="font-weight:700; color:#333; font-size:0.85em; margin-bottom:6px;">
+        <span class="fa-solid fa-code" style="color:#6c3fff; margin-right:6px;"></span>Thin AI Trust agent
+        <span class="trust-badge roadmap">ROADMAP</span>
+      </div>
+      <p style="color:#555; font-size:0.85em; line-height:1.6; margin:0;">
+        A minimal agent of about 50 lines that makes every control visible as its own step: identity, then
+        inspection, then routing to a local or cloud model, then tool authorization and human approval. Each
+        step is logged with one correlation ID.
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- NEXT STEPS -->
 <section style="padding-bottom:1rem;">
   <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
@@ -225,8 +380,8 @@
     <h3 style="color:#111; margin:0; font-size:1.1rem; letter-spacing:0.3px;">NEXT STEPS</h3>
   </div>
   <p style="color:#555; font-size:0.9em; line-height:1.7; margin:0 0 2rem 0;">
-    Start with the Core steps to stand up and validate Zero Trust Access. Once that's working, layer in
-    the Advanced capabilities.
+    Start with the Core steps to stand up and validate Zero Trust Access. Once that's working, extend the
+    same controls to AI workloads with the AI Trust steps.
   </p>
 
   <div style="position:relative; padding-left:48px;">
@@ -306,12 +461,12 @@
       </a>
     </div>
 
-    <!-- ADVANCED section header -->
+    <!-- AI TRUST section header -->
     <div style="position:relative; margin-bottom:20px; display:flex; align-items:center; gap:10px; min-height:28px;">
       <div style="position:absolute; left:-48px; width:28px; height:28px; display:flex; align-items:center; justify-content:center;">
         <div style="width:10px; height:10px; border-radius:50%; background:#bbb;"></div>
       </div>
-      <span style="font-size:0.72em; font-weight:700; color:#555; letter-spacing:0.5px; white-space:nowrap;">ADVANCED — DEEPEN VISIBILITY</span>
+      <span style="font-size:0.72em; font-weight:700; color:#555; letter-spacing:0.5px; white-space:nowrap;">AI TRUST — SECURE AI WORKLOADS</span>
       <div style="flex:1; height:1px; background:#e0e0e0;"></div>
     </div>
 
@@ -327,8 +482,27 @@
         <ul style="color:#555; font-size:0.83em; line-height:1.6; margin:0; padding-left:16px;">
           <li>Deploy the OpenClaw AI Agent</li>
           <li>Secure it with Cisco DefenseClaw — Zero Trust Access applied to AI workloads</li>
+          <li>Give it a Duo Agentic Identity and stream its traces to Splunk Agent Observability</li>
         </ul>
       </a>
+    </div>
+
+    <!-- Thin AI Trust agent -->
+    <div style="position:relative; margin-bottom:20px; display:flex; align-items:center;">
+      <div style="position:absolute; left:-48px; top:50%; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; background:#e8e8e8; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="font-size:0.75em; font-weight:700; color:#555;">6</span>
+      </div>
+      <div class="step-card roadmap">
+        <div style="font-weight:700; color:#888; font-size:0.85em; margin-bottom:8px;">
+          <span class="fa-solid fa-code" style="margin-right:6px;"></span>Thin AI Trust Agent
+          <span class="trust-badge roadmap">ROADMAP</span>
+        </div>
+        <ul style="color:#777; font-size:0.83em; line-height:1.6; margin:0; padding-left:16px;">
+          <li>Run a minimal agent where identity, inspection, model routing, and tool approval are separate, visible steps</li>
+          <li>Route simple tasks to a local model and multi-step tasks to a cloud model, with both paths inspected</li>
+          <li>Follow one request end to end in Splunk with a single correlation ID</li>
+        </ul>
+      </div>
     </div>
 
   </div>
